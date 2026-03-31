@@ -1,0 +1,78 @@
+/*
+ * App.css — Mermaid diagram styles only
+ *
+ * All other UI styling is handled by Tailwind utility classes.
+ * These rules target the SVG that Mermaid injects into the DOM,
+ * which cannot be styled with Tailwind (it's set via innerHTML).
+ */
+
+/* ── Mermaid diagram ────────────────────────────────────────────────────── */
+
+.diagram-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.diagram-container {
+  width: 100%;
+  min-height: 80px;
+}
+
+.diagram-container svg {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+}
+
+.diagram-export-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 4px 0;
+}
+
+.diagram-export-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.diagram-export-btn {
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4f46e5;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.diagram-export-btn:hover:not(:disabled) { background: #e0e7ff; }
+
+.diagram-export-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.diagram-error {
+  padding: 14px;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #be123c;
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
